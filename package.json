@@ -1,0 +1,40 @@
+{
+  "name": "reserva-salas-api",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "demo:race": "tsx scripts/demo-reservation-race.ts",
+    "lint": "biome lint src scripts tests",
+    "migrate:test": "tsx scripts/migrate.ts --test",
+    "test": "tsx --test tests/integration/*.test.ts",
+    "dev": "tsx watch src/server.ts",
+    "seed": "tsx scripts/seed.ts",
+    "start": "node dist/src/server.js",
+    "build": "tsc",
+    "migrate": "tsx scripts/migrate.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "fastify": "^5.12.8",
+    "luxon": "^3.7.2",
+    "node-pg-migrate": "^8.0.4",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.9",
+    "@types/luxon": "^3.7.6",
+    "@types/node": "^22.20.7",
+    "@types/pg": "^8.23.1",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3"
+  },
+  "private": true,
+  "engines": {
+    "node": "22.21.0"
+  }
+}
