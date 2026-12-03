@@ -1,3 +1,4 @@
+import {roomRoutes} from './modules/rooms/rooms.routes.js';
 import Fastify from 'fastify';
 import type { Pool } from 'pg';
 export function buildApp(pool: Pool, now = () => new Date(), logging = false) {
@@ -7,5 +8,6 @@ export function buildApp(pool: Pool, now = () => new Date(), logging = false) {
     try { await pool.query('SELECT 1'); return {status: 'ok'}; }
     catch { return reply.code(503).send({code:'DATABASE_UNAVAILABLE', message:'Banco indisponível.'}); }
   });
+  roomRoutes(app, pool);
   return app;
 }
