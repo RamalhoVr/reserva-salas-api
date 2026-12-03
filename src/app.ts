@@ -1,3 +1,4 @@
+import {accessRoutes} from './modules/reservations/access.routes.js';
 import {reservationRoutes} from './modules/reservations/reservations.routes.js';
 import {registerErrors} from './shared/errors.js';
 import {roomRoutes} from './modules/rooms/rooms.routes.js';
@@ -10,6 +11,7 @@ export function buildApp(pool: Pool, now = () => new Date(), logging = false) {
     try { await pool.query('SELECT 1'); return {status: 'ok'}; }
     catch { return reply.code(503).send({code:'DATABASE_UNAVAILABLE', message:'Banco indisponível.'}); }
   });
+  accessRoutes(app,pool,now);
   registerErrors(app);
   reservationRoutes(app,pool,now);
   roomRoutes(app, pool);
